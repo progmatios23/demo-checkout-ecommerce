@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vila Café — cafés de origem, assinatura mensal</title>
+<meta name="description" content="Loja demo de café: catálogo, carrinho persistente e checkout simulado com validação.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap topo__linha">
+    <a class="marca" href="#">Vila<span>Café</span></a>
+    <button class="carrinho-botao" id="abrirCarrinho" aria-haspopup="dialog" aria-controls="carrinho">
+      Carrinho <span class="badge" id="contador">0</span>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Café de origem, torrado na semana e entregue em 48h.</h1>
+    <p>Três produtores, três perfis de xícara. Assine uma vez por mês ou compre uma embalagem para provar.</p>
+  </section>
+  <section class="grade" id="produtos" aria-label="Produtos"></section>
+  <section class="faixa">
+    <div><strong>Frete grátis</strong><span>acima de R$ 120</span></div>
+    <div><strong>Torra semanal</strong><span>data impressa no pacote</span></div>
+    <div><strong>Cancelamento livre</strong><span>assinatura sem fidelidade</span></div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="carrinho" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="tituloCarrinho" hidden>
+  <header class="carrinho__topo">
+    <h2 id="tituloCarrinho">Seu carrinho</h2>
+    <button class="fechar" id="fecharCarrinho" aria-label="Fechar carrinho">×</button>
+  </header>
+  <div class="carrinho__itens" id="itens"></div>
+  <div class="carrinho__rodape">
+    <div class="linha"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+    <div class="linha"><span>Frete</span><span id="frete">R$ 0,00</span></div>
+    <div class="linha total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+    <button class="botao" id="irCheckout" disabled>Finalizar compra</button>
+    <p class="aviso">Demo: nenhuma cobrança é feita.</p>
+  </div>
+</aside>
+
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="tituloCheckout" hidden>
+  <form class="checkout" id="formCheckout" novalidate>
+    <header><h2 id="tituloCheckout">Dados de entrega</h2><button type="button" class="fechar" id="fecharCheckout" aria-label="Fechar">×</button></header>
+    <label>Nome<input name="nome" required minlength="2" autocomplete="name"></label>
+    <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+    <label>CEP<input name="cep" required inputmode="numeric" placeholder="00000-000"></label>
+    <label>Endereço<input name="endereco" required minlength="5" autocomplete="street-address"></label>
+    <p class="erro" id="erroCheckout" role="alert"></p>
+    <button class="botao" type="submit">Confirmar pedido</button>
+  </form>
+  <div class="sucesso" id="sucesso" hidden>
+    <h2>Pedido confirmado</h2>
+    <p id="resumoPedido"></p>
+    <button class="botao" id="novoPedido">Voltar à loja</button>
+  </div>
+</div>
+<script src="assets/produtos.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
