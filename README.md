@@ -1,5 +1,7 @@
 # Loja demo — Vila Café
 
+[![ci](https://github.com/progmatios23/demo-checkout-ecommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/progmatios23/demo-checkout-ecommerce/actions/workflows/ci.yml)
+
 Catálogo com carrinho persistente e checkout simulado. Serve como peça de
 portfólio de e-commerce front-end: estado, validação, acessibilidade e nenhuma
 dependência.
