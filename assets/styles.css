@@ -50,7 +50,7 @@ h1,h2{margin:0;letter-spacing:-.02em;line-height:1.15}
 .aviso{margin:0;text-align:center;font-size:.74rem;color:var(--suave)}
 .modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,14,10,.55);z-index:50;padding:16px}
 .checkout,.sucesso{background:var(--papel);border-radius:var(--raio);padding:24px;width:min(460px,100%);display:grid;gap:12px;box-shadow:var(--sombra)}
-.checkout header{display:flex;justify-content:space-between;align-items:center}
+.checkout__topo{display:flex;justify-content:space-between;align-items:center}
 .checkout h2,.sucesso h2{font-size:1.1rem;margin:0}
 .checkout label{display:grid;gap:6px;font-size:.82rem;font-weight:600}
 .checkout input{font:inherit;font-size:.92rem;padding:11px 12px;border:1px solid var(--linha);border-radius:8px;background:#fff}

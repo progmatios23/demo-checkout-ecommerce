@@ -11,7 +11,7 @@ dependência.
 - carrinho em gaveta, quantidade, remoção e persistência em `localStorage`
 - frete grátis acima de R$ 120 e total recalculado em tempo real
 - checkout com validação de nome, e-mail, CEP e endereço + confirmação
-- foco travado na gaveta, fechar por `Esc`/overlay e contador no topo
+- foco preso no diálogo, `Esc` e overlay fecham, foco volta ao botão de origem
 
 ## Stack
 HTML5, CSS3 e JavaScript puro.

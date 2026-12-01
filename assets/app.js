@@ -1,7 +1,21 @@
 const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const FRETE_GRATIS = 120;
 const FRETE = 19.9;
-let carrinho = JSON.parse(localStorage.getItem('carrinho-vila') || '{}');
+function carrinhoSalvo() {
+  try {
+    const bruto = JSON.parse(localStorage.getItem('carrinho-vila') || '{}');
+    const limpo = {};
+    for (const [id, qtd] of Object.entries(bruto)) {
+      if (PRODUTOS.some((p) => p.id === id) && Number.isInteger(qtd) && qtd > 0) {
+        limpo[id] = Math.min(qtd, 99);
+      }
+    }
+    return limpo;
+  } catch {
+    return {};
+  }
+}
+let carrinho = carrinhoSalvo();
 
 const grid = document.getElementById('produtos');
 const gaveta = document.getElementById('carrinho');
@@ -49,8 +63,42 @@ function renderCarrinho() {
   salvar();
 }
 
-function abrirCarrinho() { gaveta.hidden = false; overlay.hidden = false; document.body.classList.add('travado'); renderCarrinho(); }
-function fecharCarrinho() { gaveta.hidden = true; overlay.hidden = true; document.body.classList.remove('travado'); }
+let focoAnterior = null;
+function focar(container) {
+  const alvo = container.querySelector('button:not([disabled]), [href], input:not([disabled]), select, textarea');
+  alvo?.focus();
+}
+function travarFundo(travar) {
+  for (const alvo of [document.querySelector('main'), document.querySelector('header.topo')]) {
+    if (!alvo) continue;
+    if ('inert' in alvo) alvo.inert = travar;
+    else alvo.setAttribute('aria-hidden', String(travar));
+  }
+}
+function prenderTab(evento, container) {
+  if (evento.key !== 'Tab') return;
+  const focaveis = [...container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select, textarea')]
+    .filter((el) => el.offsetParent !== null);
+  if (!focaveis.length) return;
+  const primeiro = focaveis[0];
+  const ultimo = focaveis[focaveis.length - 1];
+  if (evento.shiftKey && document.activeElement === primeiro) { evento.preventDefault(); ultimo.focus(); }
+  else if (!evento.shiftKey && document.activeElement === ultimo) { evento.preventDefault(); primeiro.focus(); }
+}
+function abrirCarrinho() {
+  focoAnterior = document.activeElement;
+  gaveta.hidden = false; overlay.hidden = false;
+  document.body.classList.add('travado');
+  travarFundo(true);
+  renderCarrinho();
+  focar(gaveta);
+}
+function fecharCarrinho() {
+  gaveta.hidden = true; overlay.hidden = true;
+  document.body.classList.remove('travado');
+  travarFundo(false);
+  focoAnterior?.focus?.();
+}
 
 document.addEventListener('click', (evento) => {
   const alvo = evento.target.closest('[data-add],[data-mais],[data-menos]');
@@ -68,8 +116,31 @@ overlay.addEventListener('click', fecharCarrinho);
 const modal = document.getElementById('checkout');
 const form = document.getElementById('formCheckout');
 const erro = document.getElementById('erroCheckout');
-document.getElementById('irCheckout').addEventListener('click', () => { fecharCarrinho(); modal.hidden = false; });
-document.getElementById('fecharCheckout').addEventListener('click', () => { modal.hidden = true; });
+function abrirCheckout() {
+  focoAnterior = document.activeElement;
+  fecharCarrinho();
+  modal.hidden = false;
+  document.body.classList.add('travado');
+  travarFundo(true);
+  form.querySelector('input')?.focus();
+}
+function fecharCheckout() {
+  modal.hidden = true;
+  document.body.classList.remove('travado');
+  travarFundo(false);
+  focoAnterior?.focus?.();
+}
+document.getElementById('irCheckout').addEventListener('click', abrirCheckout);
+document.getElementById('fecharCheckout').addEventListener('click', fecharCheckout);
+document.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape') {
+    if (!modal.hidden) fecharCheckout();
+    else if (!gaveta.hidden) fecharCarrinho();
+    return;
+  }
+  if (!modal.hidden) prenderTab(evento, modal);
+  else if (!gaveta.hidden) prenderTab(evento, gaveta);
+});
 
 form.addEventListener('submit', (evento) => {
   evento.preventDefault();
@@ -92,6 +163,11 @@ form.addEventListener('submit', (evento) => {
   document.getElementById('sucesso').hidden = false;
   carrinho = {}; renderCarrinho(); localStorage.removeItem('carrinho-vila');
 });
-document.getElementById('novoPedido').addEventListener('click', () => { modal.hidden = true; form.hidden = false; document.getElementById('sucesso').hidden = true; form.reset(); });
+document.getElementById('novoPedido').addEventListener('click', () => {
+  fecharCheckout();
+  form.hidden = false;
+  document.getElementById('sucesso').hidden = true;
+  form.reset();
+});
 
 renderProdutos(); renderCarrinho();
